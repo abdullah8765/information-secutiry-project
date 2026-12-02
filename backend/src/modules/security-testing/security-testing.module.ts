@@ -1,0 +1,2 @@
+import { Module } from '@nestjs/common'; import { EncryptionModule } from '../encryption/encryption.module'; import { SignaturesModule } from '../signatures/signatures.module'; import { SecurityTestingController } from './security-testing.controller'; import { SecurityTestingService } from './security-testing.service';
+@Module({imports:[EncryptionModule,SignaturesModule],controllers:[SecurityTestingController],providers:[SecurityTestingService]}) export class SecurityTestingModule {}

@@ -1,0 +1,2 @@
+import { SecurityTestingService } from './security-testing.service';import { EncryptionService } from '../encryption/encryption.service';import { SignaturesService } from '../signatures/signatures.service';
+describe('Security lab',()=>{it('executes nine real checks',()=>{const service=new SecurityTestingService(new EncryptionService(),new SignaturesService());const results=service.runAll();expect(results).toHaveLength(9);expect(results.every(r=>r.pass)).toBe(true);});});

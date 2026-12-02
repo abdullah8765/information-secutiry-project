@@ -1,0 +1,19 @@
+{
+  "name": "ellipticsecure",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "setup": "npm install",
+    "predev": "node scripts/check-ports.mjs 3000 5173",
+    "dev": "concurrently -k \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "predev:backend": "node scripts/check-ports.mjs 3000",
+    "dev:backend": "npm run dev -w backend",
+    "predev:frontend": "node scripts/check-ports.mjs 5173",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {"concurrently": "^9.2.1", "@playwright/test": "^1.57.0"}
+}

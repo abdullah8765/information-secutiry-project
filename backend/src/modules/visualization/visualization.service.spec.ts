@@ -1,0 +1,2 @@
+import { VisualizationService } from './visualization.service';
+describe('Finite-field mathematics',()=>{const service=new VisualizationService();it('enumerates and adds points with infinity',()=>{const r=service.points(2,3,97);expect(r.points.length).toBeGreaterThan(0);const P=r.points[0];expect(service.add(2,3,97,P,null).point).toEqual(P);expect(service.add(2,3,97,P,{x:P.x,y:(97-P.y)%97}).point).toBeNull();expect(service.multiply(2,3,97,P,2).point).toEqual(service.add(2,3,97,P,P).point);});it('rejects singular curves',()=>expect(()=>service.points(0,0,97)).toThrow());});

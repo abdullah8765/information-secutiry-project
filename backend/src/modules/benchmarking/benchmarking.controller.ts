@@ -1,0 +1,2 @@
+import { Body, Controller, Post } from '@nestjs/common'; import { ApiOperation, ApiTags } from '@nestjs/swagger'; import { BenchmarkDto } from './dto/benchmark.dto'; import { BenchmarkingService } from './benchmarking.service';
+@ApiTags('Actual runtime benchmark') @Controller('benchmarking') export class BenchmarkingController {constructor(private readonly service:BenchmarkingService){} @Post('compare') @ApiOperation({summary:'Bounded ECC versus RSA measurements in a worker thread'}) compare(@Body() d:BenchmarkDto){return this.service.compare(d.curve,d.iterations);}}

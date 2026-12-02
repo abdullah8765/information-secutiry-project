@@ -1,0 +1,72 @@
+import { test,expect } from '@playwright/test';
+
+test('key generation, ECDH, encryption, signatures and security lab',async({page})=>{
+  await page.goto('/keys');
+  await page.getByRole('button',{name:/Generate keys/}).click();
+  await expect(page.getByText('Public key · PEM')).toBeVisible();
+  await page.goto('/key-exchange');
+  await page.getByRole('button',{name:'Run exchange'}).click();
+  await expect(page.getByText(/Both ECDH secrets/)).toBeVisible();
+  await page.goto('/encryption');
+  await page.getByRole('button',{name:'Generate demo recipient'}).click();
+  await page.getByPlaceholder('Enter a message to protect').fill('hello browser');
+  await page.getByRole('button',{name:'Encrypt',exact:true}).click();
+  await expect(page.getByText('Encrypted envelope')).toBeVisible();
+  await page.getByRole('button',{name:'Decrypt',exact:true}).click();
+  await expect(page.locator('pre.code').filter({hasText:'hello browser'})).toBeVisible();
+  await page.goto('/signatures');
+  await page.getByRole('button',{name:/Generate signing key/}).click();
+  await page.getByLabel('Original message').fill('signed message');
+  await page.getByRole('button',{name:'Sign',exact:true}).click();
+  await page.getByRole('button',{name:'Verify signature'}).click();
+  await expect(page.getByText(/Signature is valid/)).toBeVisible();
+  await page.getByLabel(/Message to verify/).fill('tampered');
+  await page.getByRole('button',{name:'Verify signature'}).click();
+  await expect(page.getByText(/Signature is invalid/)).toBeVisible();
+  await page.goto('/security-testing');
+  await expect(page.getByText('Correct private key')).toBeVisible();
+  await page.getByRole('button',{name:'Run test'}).first().click();
+  await expect(page.getByText(/PASS · Decryption succeeded/)).toBeVisible();
+  await page.getByRole('button',{name:/Run all 9 tests/}).click();
+  await expect(page.getByText('9 / 9 passed')).toBeVisible();
+});
+
+test('communication tampering, curve lab and benchmark',async({page})=>{
+  await page.goto('/communication');
+  await page.getByRole('button',{name:'Generate both key pairs'}).click();
+  await page.getByLabel('Message').fill('hi Bob');
+  await page.getByRole('button',{name:'Encrypt & send'}).click();
+  await page.getByRole('button',{name:'Receiver decrypts'}).click();
+  await expect(page.getByText('Delivered: hi Bob')).toBeVisible();
+  await page.getByRole('button',{name:'Tamper ciphertext'}).click();
+  await page.getByRole('button',{name:'Receiver decrypts'}).click();
+  await expect(page.getByRole('alert')).toContainText('Authenticated decryption failed');
+  await page.goto('/visualization');
+  await page.getByRole('button',{name:'Plot curves'}).click();
+  await expect(page.getByText(/points including infinity/)).toBeVisible();
+  await page.getByRole('combobox',{name:'Point P'}).selectOption('10');
+  await expect(page.getByText(/P: \(.*\) · Q: select another point/)).toBeVisible();
+  await page.getByRole('combobox',{name:'Point Q'}).selectOption('20');
+  await expect(page.getByRole('button',{name:'P + Q'})).toBeEnabled();
+  await page.getByRole('button',{name:'P + Q'}).click();
+  await expect(page.getByText(/Result:/)).toBeVisible();
+  await page.getByRole('button',{name:'2P'}).click();
+  await expect(page.getByText(/Result:/)).toBeVisible();
+  await page.getByRole('button',{name:'kP'}).click();
+  await expect(page.getByText(/Result:/)).toBeVisible();
+  await page.goto('/benchmark');
+  await page.getByRole('button',{name:'Run real benchmark'}).click();
+  await expect(page.getByText('Measured results')).toBeVisible({timeout:60000});
+});
+
+test('every module remains reachable on a phone',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/dashboard');
+  await page.locator('summary[aria-label="More modules"]').click();
+  await page.getByRole('navigation',{name:'More modules'}).getByText('Digital signatures').click();
+  await expect(page.getByRole('heading',{name:'ECDSA Signatures'})).toBeVisible();
+  await page.goto('/dashboard');
+  await page.locator('summary[aria-label="More modules"]').click();
+  await page.getByRole('navigation',{name:'More modules'}).getByText('Security tests').click();
+  await expect(page.getByRole('heading',{name:'Security Testing'})).toBeVisible();
+});

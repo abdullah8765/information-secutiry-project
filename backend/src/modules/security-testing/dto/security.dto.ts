@@ -1,0 +1,2 @@
+import { ApiProperty } from '@nestjs/swagger'; import { IsIn } from 'class-validator';
+export class ScenarioDto { @ApiProperty({enum:['correct-key','wrong-key','ciphertext-tamper','tag-tamper','message-tamper','wrong-verify-key','invalid-public-key','randomness','shared-secret']}) @IsIn(['correct-key','wrong-key','ciphertext-tamper','tag-tamper','message-tamper','wrong-verify-key','invalid-public-key','randomness','shared-secret']) id!:string; }

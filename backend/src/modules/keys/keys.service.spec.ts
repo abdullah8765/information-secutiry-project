@@ -1,0 +1,2 @@
+import { KeysService } from './keys.service';
+describe('KeysService',()=>{const service=new KeysService();it('generates valid EC keys and point coordinates',()=>{const pair=service.generate('P-256');expect(pair.publicKey).toContain('BEGIN PUBLIC KEY');expect(pair.privateKey).toContain('BEGIN PRIVATE KEY');expect(pair.coordinates.x).toBeTruthy();expect(service.validate(pair.publicKey,'public').curve).toBe('P-256');});it('rejects unsupported curves',()=>expect(()=>service.generate('bad')).toThrow());});

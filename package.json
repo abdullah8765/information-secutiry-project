@@ -15,5 +15,8 @@
     "test": "npm run test -w backend && npm run test -w frontend",
     "test:e2e": "playwright test"
   },
-  "devDependencies": {"concurrently": "^9.2.1", "@playwright/test": "^1.57.0"}
+  "devDependencies": {"concurrently": "^9.2.1", "@playwright/test": "^1.57.0"},
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
 }
